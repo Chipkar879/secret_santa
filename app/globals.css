@@ -22,3 +22,11 @@ h1, h2 { font-family: Marcellus, "Mukta", serif; letter-spacing: .01em; }
 .unfold { animation: unfold .8s ease-out both; transform-origin: top; }
 @keyframes unfold { from { opacity: 0; transform: perspective(1000px) rotateX(-75deg); } }
 @media (prefers-reduced-motion: reduce) { .stamped, .unfold { animation: none; } }
+/* ruled letter paper */
+.page { display: block; font-size: 24px; line-height: 40px; min-height: 360px; padding: 0 8px 0 46px; border: 0;
+  background-color: transparent;
+  background-image: linear-gradient(90deg, #0000 32px, #a3182b80 32px 34px, #0000 34px),
+    linear-gradient(#0000 38px, #c39a5a 38px);
+  background-size: 100% 100%, 100% 40px;
+  background-attachment: local; }
+textarea.page:focus { outline: none; box-shadow: 0 0 0 3px #c79a4566; border-radius: 4px; }

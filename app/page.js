@@ -42,7 +42,7 @@ async function send(body) {
   if (!r.ok) throw new Error(d.error);
 }
 
-// Golden ink trails that keep writing across the night.
+// Golden comets: the tail disappears behind the head.
 function Sky() {
   const ref = useRef(null);
   useEffect(() => {
@@ -50,18 +50,23 @@ function Sky() {
     const c = ref.current, x = c.getContext("2d");
     const fit = () => { c.width = innerWidth; c.height = innerHeight; };
     fit(); addEventListener("resize", fit);
-    let frame, t = 0, last = [];
+    let frame, t = 0;
+    const tails = [[], [], [], [], []];
     const draw = () => {
       t += 0.004;
-      x.globalCompositeOperation = "destination-out";
-      x.fillStyle = "rgba(0,0,0,.025)"; x.fillRect(0, 0, c.width, c.height);
-      x.globalCompositeOperation = "source-over";
-      for (let i = 0; i < 5; i++) {
-        const p = [c.width * (.5 + .48 * Math.sin(t * (.7 + i * .13) + i * 2)), c.height * (.5 + .4 * Math.cos(t * (.9 + i * .11) + i) + .08 * Math.sin(t * 7 + i))];
-        if (last[i]) { x.strokeStyle = "rgba(230,196,122,.55)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(...last[i]); x.lineTo(...p); x.stroke(); }
-        x.fillStyle = "#fff3cf"; x.fillRect(p[0] - 1, p[1] - 1, 2.5, 2.5);
-        last[i] = p;
-      }
+      x.clearRect(0, 0, c.width, c.height);
+      tails.forEach((tail, i) => {
+        tail.push([c.width * (.5 + .48 * Math.sin(t * (.7 + i * .13) + i * 2)), c.height * (.5 + .4 * Math.cos(t * (.9 + i * .11) + i) + .08 * Math.sin(t * 7 + i))]);
+        if (tail.length > 130) tail.shift();
+        for (let k = 1; k < tail.length; k++) {
+          const a = k / tail.length;
+          x.strokeStyle = "rgba(230,196,122," + a * a * .75 + ")";
+          x.lineWidth = .3 + a * 2;
+          x.beginPath(); x.moveTo(...tail[k - 1]); x.lineTo(...tail[k]); x.stroke();
+        }
+        const head = tail[tail.length - 1];
+        x.fillStyle = "#fff3cf"; x.beginPath(); x.arc(head[0], head[1], 2.2, 0, 7); x.fill();
+      });
       frame = requestAnimationFrame(draw);
     };
     draw();
