@@ -31,8 +31,8 @@ const T = {
   all: ["Everyone", "सभी", "सर्वजण", "બધા"],
   out: ["Log out", "लॉग आउट", "लॉग आउट", "લૉગ આઉટ"],
 };
-const FONTS = [["Elegant", "Caveat"], ["Flowing", "Dancing Script"], ["Friendly", "Kalam"], ["Playful", "Farsan"], ["Classic", "Cormorant Garamond"]];
-const face = i => ({ fontFamily: `"${FONTS[i][1]}", Kalam, Farsan, cursive`, fontStyle: i === 4 ? "italic" : "normal" });
+const FONTS = [["Elegant", '"Caveat", "Kalam", "Farsan"'], ["Flowing", '"Dancing Script", "Amita", "Rasa"'], ["Friendly", '"Kalam", "Baloo Bhai 2"'], ["Playful", '"Pacifico", "Modak", "Mogra"'], ["Classic", '"Cormorant Garamond", "Tiro Devanagari Hindi", "Rasa"']];
+const face = i => ({ fontFamily: FONTS[i][1] + ", cursive", fontStyle: i === 4 ? "italic" : "normal" });
 // The chosen font travels with the letter as a small hidden tag.
 const unpack = s => { const m = /^~([0-4])~/.exec(s || ""); return m ? [Number(m[1]), s.slice(3)] : [0, s || ""]; };
 
