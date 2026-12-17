@@ -1,33 +1,24 @@
 @import "tailwindcss";
-body { min-height: 100vh; color: #fff8ee; font-family: Nunito, sans-serif;
-  background: radial-gradient(ellipse at 50% 0, #d1223a, #8f0d1c 55%, #4a040d) fixed; }
-/* fur trim of the suit */
-body::before { content: ""; position: fixed; z-index: 5; inset: 0 0 auto; height: 22px; pointer-events: none;
-  background: radial-gradient(circle at 14px 2px, #fff 17px, #0000 18px) 0 0 / 26px 22px repeat-x; }
-h1, h2 { font-family: "Young Serif", serif; }
-h1 { text-shadow: 0 4px 0 #4a040d; }
-h1::before { content: ""; display: block; width: 120px; height: 120px; margin: 0 auto 12px;
-  border-radius: 50%; border: 4px solid #ffcb52; background: url("/santa.svg") center / cover; }
-/* Santa's belt and buckle */
-header::after { content: ""; display: block; height: 30px; margin-top: 1.25rem; border-radius: 6px;
-  background: linear-gradient(#111, #111) center / 34px 20px no-repeat,
-    linear-gradient(#ffcb52, #e09a12) center / 58px 40px no-repeat, #16100f; }
-.hand { font-family: Caveat, cursive; font-size: 1.6rem; line-height: 2rem; }
-.mail { padding: 14px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 5px #16100f, 0 24px 60px #0009; }
-.paper { color: #3a0c12; padding: 1.5rem; border: 3px dashed #d9a227; border-radius: 18px; background: #fff8ea; }
-.ruled { background: repeating-linear-gradient(#fff8ea 0 31px, #e8bcae 31px 32px); background-attachment: local; }
-.btn { border-radius: 999px; padding: .7rem 1.4rem; font-weight: 700; cursor: pointer; transition: transform .15s;
-  color: #2a0a05; background: linear-gradient(#ffe08a, #f0ac1f); box-shadow: 0 4px 0 #16100f; }
-.btn:hover:enabled { transform: translateY(-2px) rotate(-1deg); }
-.btn:disabled { opacity: .5; }
-.ghost { background: transparent; color: inherit; border: 2px solid currentColor; box-shadow: none; }
-.field { width: 100%; border-radius: 12px; border: 2px solid #c4203a; background: #fff; color: #3a0c12; padding: .7rem 1rem; }
-[role="alert"] { background: #16100f; border: 2px solid #ffcb52; }
-/* falling Santas instead of snow */
-.snow { position: fixed; top: -40px; width: 28px; height: 28px; font-size: 0; opacity: .35; pointer-events: none;
-  background: url("/santa.svg") center / cover; animation: fall linear infinite; }
-.snow:nth-of-type(n+15) { display: none; }
-@keyframes fall { to { transform: translate(40px, 110vh) rotate(200deg); } }
-.open { animation: open .7s ease-out both; }
-@keyframes open { from { opacity: 0; transform: perspective(900px) rotateX(-70deg); transform-origin: top; } }
-@media (prefers-reduced-motion: reduce) { .snow { display: none; } .open { animation: none; } }
+body { min-height: 100vh; color: #f8efe0; font-family: Mukta, sans-serif;
+  background: radial-gradient(ellipse at 50% -20%, #8d1729, #47080f 55%, #1d0306) fixed; }
+h1, h2 { font-family: Marcellus, "Mukta", serif; letter-spacing: .01em; }
+.gold { color: #e6c47a; }
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.card, .letter { position: relative; color: #3b1218; background: #fbf5e9; border-radius: 6px;
+  box-shadow: 0 0 0 1px #e6c47a, 0 30px 70px #0009; }
+.card { padding: 2rem; }
+.letter { padding: 2.5rem clamp(1.25rem, 6vw, 3.5rem); }
+.card::before, .letter::before { content: ""; position: absolute; inset: 8px; border: 1px solid #c79a45; outline: 1px solid #c79a4566; outline-offset: -5px; pointer-events: none; }
+.seal { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #a3182b; box-shadow: 0 0 0 2px #e6c47a, 0 6px 14px #0006; }
+.stamped { animation: stamp .5s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stamp { from { transform: scale(2.4) rotate(-30deg); opacity: 0; } }
+.page { position: relative; width: 100%; font-size: 1.45rem; line-height: 2.4rem; resize: none; background: repeating-linear-gradient(transparent 0 2.35rem, #b98b3f55 2.35rem 2.4rem); background-attachment: local; overflow-wrap: break-word; white-space: pre-wrap; }
+.btn { position: relative; border-radius: 4px; padding: .65rem 1.5rem; font-weight: 600; cursor: pointer; color: #fbf5e9; background: #8f1224; border: 1px solid #c79a45; transition: background .2s, box-shadow .2s; }
+.btn:hover:enabled { background: #ab1a2f; box-shadow: 0 0 0 3px #e6c47a55; }
+.btn:disabled { opacity: .45; cursor: default; }
+.ghost { background: transparent; color: inherit; }
+.ghost:hover:enabled { background: #c79a4522; }
+.field { position: relative; width: 100%; border: 1px solid #c79a45; border-radius: 4px; background: #fffdf8; color: #3b1218; padding: .65rem 1rem; }
+.unfold { animation: unfold .8s ease-out both; transform-origin: top; }
+@keyframes unfold { from { opacity: 0; transform: perspective(1000px) rotateX(-75deg); } }
+@media (prefers-reduced-motion: reduce) { .stamped, .unfold { animation: none; } }
