@@ -36,10 +36,11 @@ export const GET = safe(async () => {
   if (!me) return json({ role: null });
   const d = db();
   const unlocked = await isOpen(d);
-  const letters = unlocked ? ok(await d.from("letters").select("id,recipient,body").eq("published", true).order("id")) : [];
+  const preview = me === "admin" && Date.now() < Date.parse("2026-12-20T00:00:00Z");
+  const letters = unlocked || preview ? ok(await d.from("letters").select("id,recipient,body").eq("published", true).order("id")) : [];
   if (me === "admin") {
     const all = ok(await d.from("letters").select("recipient,published,body").order("id"));
-    return json({ role: "admin", unlocked, letters,
+    return json({ role: "admin", unlocked, preview: preview && !unlocked, letters,
       toWhom: all.filter(x => x.published).map(x => x.recipient),
       drafts: all.filter(x => !x.published && x.body.replace(/^~\d~/, "").trim()).length,
       devices: ok(await d.from("devices").select("device")).map(x => x.device) });

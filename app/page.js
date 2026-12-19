@@ -24,7 +24,7 @@ const T = {
   sign: ["Your Secret Santa", "आपका सीक्रेट सांता", "तुमचा सीक्रेट सांता", "તમારો સિક્રેટ સાન્ટા"],
   save: ["Save draft", "ड्राफ्ट सहेजें", "मसुदा जतन करा", "ડ્રાફ્ટ સાચવો"],
   send: ["Publish letter", "पत्र भेजें", "पत्र पाठवा", "પત્ર મોકલો"],
-  sealed: ["Sealed until the big unlock.", "अनलॉक होने तक बंद है।", "अनलॉक होईपर्यंत बंद आहे.", "અનલોક સુધી બંધ છે."],
+  sealed: ["Published. Waiting for the big unlock.", "प्रकाशित। अनलॉक का इंतज़ार है।", "प्रकाशित केलं. अनलॉकची वाट पाहत आहे.", "પ્રકાશિત. અનલોકની રાહ જોવાઈ રહી છે."],
   edit: ["Edit again", "फिर से बदलें", "पुन्हा बदला", "ફરી બદલો"],
   saved: ["Draft saved", "ड्राफ्ट सहेजा गया", "मसुदा जतन झाला", "ડ્રાફ્ટ સચવાયો"],
   unsaved: ["Not saved. Check your internet.", "सहेजा नहीं गया। इंटरनेट देखें।", "जतन झालं नाही. इंटरनेट तपासा.", "સચવાયું નથી. ઇન્ટરનેટ તપાસો."],
@@ -106,7 +106,7 @@ export default function Home() {
       {!data ? <p className="text-center">...</p>
         : !data.role ? <Door act={act} t={t} />
         : <>
-            {data.unlocked && <Letters letters={data.letters} t={t} />}
+            {(data.unlocked || data.preview) && <Letters letters={data.letters} t={t} preview={data.preview} />}
             {data.role === "admin" ? <Admin data={data} act={act} />
               : <><p className="mb-5 text-center">{t("code")}: <b className="gold text-xl tracking-widest">{data.code}</b></p>
                   {!data.unlocked && <Writers key={data.code} mine={data.mine} act={act} t={t} />}</>}
@@ -216,11 +216,11 @@ function Writers({ mine, act, t }) {
   );
 }
 
-function Letters({ letters, t }) {
+function Letters({ letters, t, preview }) {
   const [name, setName] = useState("");
   return (
     <section className="mb-10 space-y-8">
-      <h2 className="text-center text-3xl">{t("opened")}</h2>
+      <h2 className="text-center text-3xl">{preview ? "Letters (only you can see this)" : t("opened")}</h2>
       <select className="field" aria-label={t("all")} value={name} onChange={e => setName(e.target.value)}>
         <option value="">{t("all")}</option>
         {NAMES.map(n => <option key={n} value={n}>{cap(n)}</option>)}
