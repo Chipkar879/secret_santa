@@ -229,7 +229,7 @@ function Letters({ letters, t, preview }) {
         const [font, text] = unpack(l.body);
         return (
           <article key={l.id} className="letter unfold">
-            {l.slot && <b className="absolute right-6 top-5 text-2xl">{l.slot}</b>}
+            {l.code && <span className="absolute left-6 top-3 text-xs font-bold text-[#a3182b]">ID: {l.code}</span>}
             <p className="relative text-3xl" style={face(font)}>{t("dear")} {cap(l.recipient)},</p>
             <p className="page" style={face(font)}>{text}</p>
             <p className="relative mt-4 text-right text-2xl" style={face(font)}>{t("sign")}</p>

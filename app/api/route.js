@@ -37,7 +37,7 @@ export const GET = safe(async () => {
   const d = db();
   const unlocked = await isOpen(d);
   const preview = me === "admin" && Date.now() < Date.parse("2026-12-20T00:00:00Z");
-  const letters = unlocked || preview ? ok(await d.from("letters").select("id,recipient,body").eq("published", true).order("id")) : [];
+  const letters = unlocked || preview ? ok(await d.from("letters").select(preview ? "id,code,recipient,body" : "id,recipient,body").eq("published", true).order("id")) : [];
   if (me === "admin") {
     const all = ok(await d.from("letters").select("recipient,published,body").order("id"));
     return json({ role: "admin", unlocked, preview: preview && !unlocked, letters,
